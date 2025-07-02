@@ -20,12 +20,14 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import JSON5 from 'json5';
 
 interface GeneratedCode {
   files: Record<string, string>;
   instructions: string;
   techStack: string[];
   deployUrl: string;
+  html: string;
 }
 
 const BuildPreview = () => {
@@ -39,194 +41,25 @@ const BuildPreview = () => {
   const [generatedCode, setGeneratedCode] = useState<GeneratedCode | null>(null);
   const [buildComplete, setBuildComplete] = useState(false);
   const [previewHtml, setPreviewHtml] = useState<string>("");
+  const [htmlBlobUrl, setHtmlBlobUrl] = useState<string | null>(null);
   const maxCredits = 3;
 
-  const createWorkingPreviewHtml = (code: GeneratedCode) => {
-    console.log('Creating working preview HTML with files:', Object.keys(code.files));
-    
-    // Extract components and clean them properly
-    const cleanReactComponent = (componentCode: string, componentName: string) => {
-      if (!componentCode) return `const ${componentName} = () => React.createElement('div', {}, 'Component not found');`;
-      
-      // Remove imports and exports, keep the component logic
-      let cleaned = componentCode
-        .replace(/import.*?from.*?;/g, '') // Remove imports
-        .replace(/export\s+default\s+\w+;?/g, '') // Remove default exports
-        .replace(/export\s+{\s*\w+\s*};?/g, '') // Remove named exports
-        .trim();
-      
-      // If the component doesn't start with const/function, wrap it
-      if (!cleaned.startsWith('const ') && !cleaned.startsWith('function ')) {
-        // Extract the component body if it's a function component
-        const match = cleaned.match(/const\s+\w+\s*=\s*\([^)]*\)\s*=>\s*{([\s\S]*)}/) || 
-                     cleaned.match(/function\s+\w+\s*\([^)]*\)\s*{([\s\S]*)}/) ||
-                     cleaned.match(/\([^)]*\)\s*=>\s*{([\s\S]*)}/) ||
-                     cleaned.match(/\([^)]*\)\s*=>\s*([\s\S]*)/);
-        
-        if (match) {
-          const body = match[1] || match[0];
-          cleaned = `const ${componentName} = () => { ${body.includes('return') ? body : `return (${body})`} };`;
-        } else {
-          // Fallback: assume it's JSX
-          cleaned = `const ${componentName} = () => { return (${cleaned}); };`;
-        }
-      }
-      
-      return cleaned;
-    };
-    
-    const appCode = cleanReactComponent(code.files["App.tsx"] || "", "App");
-    const headerCode = cleanReactComponent(code.files["components/Header.tsx"] || "", "Header");
-    const footerCode = cleanReactComponent(code.files["components/Footer.tsx"] || "", "Footer");
-    const homeCode = cleanReactComponent(code.files["pages/Home.tsx"] || "", "Home");
-    const aboutCode = cleanReactComponent(code.files["pages/About.tsx"] || "", "About");
-    const contactCode = cleanReactComponent(code.files["pages/Contact.tsx"] || "", "Contact");
-    
-    // Create a comprehensive HTML document
-    const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${idea}</title>
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-router-dom@6.8.0/dist/umd/react-router-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { 
-            margin: 0; 
-            padding: 0; 
-            font-family: 'Inter', system-ui, sans-serif;
-            background: #ffffff;
-        }
-        * { box-sizing: border-box; }
-        .loading {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            font-size: 18px;
-            color: #666;
-        }
-        .spinner {
-            width: 20px;
-            height: 20px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #3498db;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-right: 12px;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
-</head>
-<body>
-    <div id="root">
-        <div class="loading">
-            <div class="spinner"></div>
-            Loading ${idea}...
-        </div>
-    </div>
-    
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-        const { BrowserRouter: Router, Routes, Route, Link, useLocation } = ReactRouterDOM;
-
-        console.log('Initializing React application...');
-
-        // Define components
-        ${headerCode}
-        
-        ${footerCode}
-        
-        ${homeCode}
-        
-        ${aboutCode}
-        
-        ${contactCode}
-        
-        ${appCode}
-
-        // Error boundary component
-        class ErrorBoundary extends React.Component {
-            constructor(props) {
-                super(props);
-                this.state = { hasError: false, error: null };
-            }
-
-            static getDerivedStateFromError(error) {
-                return { hasError: true, error };
-            }
-
-            componentDidCatch(error, errorInfo) {
-                console.error('React Error:', error, errorInfo);
-            }
-
-            render() {
-                if (this.state.hasError) {
-                    return React.createElement('div', {
-                        style: {
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            height: '100vh',
-                            padding: '20px',
-                            textAlign: 'center',
-                            color: '#666'
-                        }
-                    }, [
-                        React.createElement('h2', { key: 'title', style: { color: '#e74c3c', marginBottom: '16px' } }, 'Application Error'),
-                        React.createElement('p', { key: 'message' }, 'There was an error rendering the application.'),
-                        React.createElement('div', {
-                            key: 'error',
-                            style: {
-                                marginTop: '20px',
-                                padding: '20px',
-                                background: '#f8f9fa',
-                                borderRadius: '8px',
-                                borderLeft: '4px solid #e74c3c'
-                            }
-                        }, React.createElement('code', { style: { color: '#333' } }, this.state.error?.message || 'Unknown error'))
-                    ]);
-                }
-
-                return this.props.children;
-            }
-        }
-
-        // Render the application
-        try {
-            console.log('Rendering application...');
-            const root = ReactDOM.createRoot(document.getElementById('root'));
-            root.render(
-                React.createElement(ErrorBoundary, {}, 
-                    React.createElement(App)
-                )
-            );
-            console.log('Application rendered successfully!');
-        } catch (error) {
-            console.error('Failed to render application:', error);
-            document.getElementById('root').innerHTML = \`
-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; text-align: center; color: #666;">
-                    <h2 style="color: #e74c3c; margin-bottom: 16px;">Render Error</h2>
-                    <p>Failed to initialize the React application.</p>
-                    <div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #e74c3c;">
-                        <code style="color: #333;">\${error.message}</code>
-                    </div>
-                </div>
-            \`;
-        }
-    </script>
-</body>
-</html>`;
-    
-    console.log('Generated working preview HTML, length:', html.length);
+  const createPreviewHtml = (files: Record<string, string> | undefined) => {
+    if (!files || typeof files !== 'object') {
+      return '<div style="padding:2rem;text-align:center;">No files generated or files missing.</div>';
+    }
+    let html = files["index.html"] || "";
+    const css = files["style.css"] || "";
+    // If the HTML is empty or whitespace, show a fallback message
+    if (!html.trim()) {
+      return '<div style="padding:2rem;text-align:center;">No HTML generated by AI agent.</div>';
+    }
+    // If the HTML contains a <head> tag, inject CSS, else just append style at the top
+    if (/<head>/i.test(html)) {
+      html = html.replace(/<\/head>/i, `<style>${css}</style></head>`);
+    } else {
+      html = `<style>${css}</style>` + html;
+    }
     return html;
   };
 
@@ -245,6 +78,7 @@ const BuildPreview = () => {
     setGeneratedCode(null);
     setBuildComplete(false);
     setPreviewHtml("");
+    setHtmlBlobUrl(null);
 
     // Simulate build progress
     const progressInterval = setInterval(() => {
@@ -258,42 +92,70 @@ const BuildPreview = () => {
     }, 800);
 
     try {
-      console.log('Starting code generation with prompt:', prompt);
-      
-      const { data, error } = await supabase.functions.invoke('generate-code', {
-        body: { 
-          prompt: prompt,
-          projectName: idea
-        }
+      // Call Lyzr API directly
+      const response = await fetch('https://agent-prod.studio.lyzr.ai/v3/inference/chat/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': 'sk-default-utBkb1WT4Te8MJWBdfzBuxvgjmrcE2Ae'
+        },
+        body: JSON.stringify({
+          user_id: "syedtaj9849@gmail.com",
+          agent_id: "686514cd7850942a343f5112",
+          session_id: `686514cd7850942a343f5112-${Date.now()}`,
+          message: `Project: ${idea}\n\nRequirements: ${prompt}\n\nGenerate the following files for this project:\n- index.html: A complete HTML file referencing style.css and, if needed, Main.java.\n- style.css: CSS for the HTML.\n- Main.java: A Java file relevant to the project.\n\nReturn ONLY the response as a JSON object with this exact structure and nothing else:\n{\n  \"files\": {\n    \"index.html\": \"HTML code\",\n    \"style.css\": \"CSS code\",\n    \"Main.java\": \"Java code\"\n  },\n  \"instructions\": \"setup instructions\"\n}\nDO NOT include any explanations, markdown, or extra text. Only output the JSON object.`
+        })
       });
-
-      if (error) {
-        console.error('Supabase function error:', error);
-        throw error;
-      }
-
-      console.log('Code generation successful:', data);
-      setGeneratedCode(data);
-      
-      // Create working preview HTML
+      const text = await response.text();
+      console.log('Lyzr raw response:', text);
+      let data;
       try {
-        const html = createWorkingPreviewHtml(data);
-        setPreviewHtml(html);
-        console.log('Preview HTML created successfully');
-      } catch (previewError) {
-        console.error('Error creating preview HTML:', previewError);
+        // Try to extract the first JSON object in the response
+        const jsonMatch = text.match(/\{[\s\S]*\}/);
+        data = jsonMatch ? JSON.parse(jsonMatch[0]) : {};
+        console.log('Parsed data:', data);
+
+        // If the files are inside a string in data.response, parse that too
+        if (data.response && typeof data.response === 'string') {
+          let htmlStr = data.response;
+          // Remove any control characters that break rendering
+          htmlStr = htmlStr.replace(/[\u0000-\u001F]+/g, '');
+          console.log('Sanitized HTML string:', htmlStr);
+          data.html = htmlStr;
+        }
+      } catch (e) {
+        console.error('Failed to parse Lyzr response as JSON', e);
+        setPreviewHtml('<div style="padding:2rem;text-align:center;">Failed to parse AI response. Please check your agent instructions.</div>');
+        setIsBuilding(false);
+        setBuildProgress(0);
+        setHtmlBlobUrl(null);
+        return;
       }
-      
+      const error = !response.ok ? data : null;
+
+      if (!data.html || !data.html.trim()) {
+        setPreviewHtml('<div style="padding:2rem;text-align:center;">No HTML generated by AI agent. Please check your agent instructions and try again.</div>');
+        setIsBuilding(false);
+        setBuildProgress(0);
+        setHtmlBlobUrl(null);
+        return;
+      }
+
+      // Create Blob URL for the HTML file
+      const htmlBlob = new Blob([data.html], { type: 'text/html' });
+      setHtmlBlobUrl(URL.createObjectURL(htmlBlob));
+
+      setGeneratedCode(data);
+      setPreviewHtml(data.html);
+
       setBuildProgress(100);
       setBuildComplete(true);
       setCreditsUsed(prev => prev + 1);
-      
       toast({
         title: "Build completed successfully!",
         description: `Generated ${Object.keys(data.files || {}).length} files for your application.`,
       });
     } catch (error) {
-      console.error('Error generating code:', error);
       toast({
         title: "Build failed",
         description: "There was an error generating your application. Please try again.",
@@ -308,34 +170,23 @@ const BuildPreview = () => {
 
   const handleDownloadCode = () => {
     if (!generatedCode) return;
-
-    // Download all files
-    Object.entries(generatedCode.files).forEach(([filename, content]) => {
-      const blob = new Blob([content], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+    ["index.html", "style.css", "Main.java"].forEach((filename) => {
+      const content = generatedCode.files[filename];
+      if (content) {
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
     });
-
-    // Download instructions
-    const instructionsBlob = new Blob([generatedCode.instructions], { type: 'text/plain' });
-    const instructionsUrl = URL.createObjectURL(instructionsBlob);
-    const instructionsLink = document.createElement('a');
-    instructionsLink.href = instructionsUrl;
-    instructionsLink.download = 'SETUP_INSTRUCTIONS.txt';
-    document.body.appendChild(instructionsLink);
-    instructionsLink.click();
-    document.body.removeChild(instructionsLink);
-    URL.revokeObjectURL(instructionsUrl);
-
     toast({
-      title: "Complete project downloaded!",
-      description: `All ${Object.keys(generatedCode.files).length} project files have been downloaded.`,
+      title: "Files downloaded!",
+      description: `index.html, style.css, and Main.java have been downloaded.`,
     });
   };
 
@@ -457,10 +308,8 @@ const BuildPreview = () => {
                         srcDoc={previewHtml}
                         className="w-full h-full border-0"
                         title="Live App Preview"
-                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                        sandbox="allow-scripts allow-same-origin"
                         style={{ background: 'white' }}
-                        onLoad={() => console.log('Preview iframe loaded successfully')}
-                        onError={(e) => console.error('Preview iframe error:', e)}
                       />
                     ) : isBuilding ? (
                       <div className="flex items-center justify-center h-full">
@@ -505,36 +354,14 @@ const BuildPreview = () => {
                   {buildComplete && generatedCode && (
                     <div className="mt-6 space-y-4">
                       <div className="flex justify-center space-x-3">
-                        <Button 
-                          onClick={handleDownloadCode}
-                          className="bg-gradient-to-r from-electric-blue to-electric-purple hover:opacity-90"
-                          size="lg"
-                        >
-                          <Download className="w-4 h-4 mr-2" />
-                          Download Complete Project
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          className="glass-card hover:bg-white/10"
-                          onClick={handleOpenPreview}
-                          disabled={!previewHtml}
-                        >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          Open Full Preview
-                        </Button>
-                      </div>
-                      
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">
-                          Generated {Object.keys(generatedCode.files).length} files • Ready to deploy
-                        </p>
-                        <div className="flex justify-center space-x-2 flex-wrap">
-                          {generatedCode.techStack.map((tech) => (
-                            <Badge key={tech} variant="secondary" className="text-xs">
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
+                        {htmlBlobUrl && (
+                          <a href={htmlBlobUrl} download="index.html">
+                            <Button className="bg-gradient-to-r from-electric-blue to-electric-purple hover:opacity-90" size="lg">
+                              <Download className="w-4 h-4 mr-2" />
+                              Download HTML
+                            </Button>
+                          </a>
+                        )}
                       </div>
                     </div>
                   )}
