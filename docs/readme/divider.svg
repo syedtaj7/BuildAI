@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dot"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#06b6d4"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="0" y="11" width="1200" height="2" fill="url(#g)"/>
+  <circle cy="12" r="9" fill="url(#dot)">
+    <animate attributeName="cx" values="60;1140;60" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+  </circle>
+</svg>

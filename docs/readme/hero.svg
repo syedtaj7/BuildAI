@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="BuildAI: Describe a startup idea, get a blueprint and working code">
+  <title>BuildAI: Describe a startup idea, get a blueprint and working code</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f19"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#06b6d4"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-0.6 0;0.6 0;-0.6 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0"/><stop offset="1" stop-color="#6366f1" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+    <clipPath id="type"><rect x="0" y="0" width="0" height="360"><animate attributeName="width" from="0" to="1200" dur="1.6s" begin=".5s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/></rect></clipPath>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+    .fade { opacity: 0; animation: up .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .chip { opacity: 0; animation: up .6s ease-out forwards; }
+    .cell { opacity: 0; animation: blink 4.5s ease-in-out infinite; }
+    .glow { animation: glow 2.6s ease-in-out infinite; }
+    .tw { animation: tw 2.8s ease-in-out infinite; }
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: .16; } }
+    @keyframes glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes tw { 0%, 100% { opacity: .15; } 50% { opacity: .95; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .fade, .chip { opacity: 1; } }
+  </style>
+  <rect width="1200" height="360" rx="22" fill="url(#bg)"/>
+  <g filter="url(#blur)" opacity=".55">
+    <circle cx="260" cy="90" r="150" fill="#6366f1"><animateTransform attributeName="transform" type="translate" values="0 0;120 60;0 0" dur="14s" repeatCount="indefinite"/></circle>
+    <circle cx="950" cy="280" r="170" fill="#06b6d4"><animateTransform attributeName="transform" type="translate" values="0 0;-140 -50;0 0" dur="16s" repeatCount="indefinite"/></circle>
+  </g>
+  <g><polyline points="0,62 236,62 276,86 447,86" fill="none" stroke="#06b6d4" stroke-opacity=".25" stroke-width="2"/><polyline points="0,62 236,62 276,86 447,86" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.39s" repeatCount="indefinite"/></polyline><circle cx="447" cy="86" r="4.5" fill="#06b6d4" class="glow" style="animation-delay:1.25s"/><polyline points="1200,92 1031,92 991,68 903,68" fill="none" stroke="#6366f1" stroke-opacity=".25" stroke-width="2"/><polyline points="1200,92 1031,92 991,68 903,68" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.58s" repeatCount="indefinite"/></polyline><circle cx="903" cy="68" r="4.5" fill="#6366f1" class="glow" style="animation-delay:1.54s"/><polyline points="1200,36 1038,36 998,60 844,60" fill="none" stroke="#06b6d4" stroke-opacity=".25" stroke-width="2"/><polyline points="1200,36 1038,36 998,60 844,60" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.2s" repeatCount="indefinite"/></polyline><circle cx="844" cy="60" r="4.5" fill="#06b6d4" class="glow" style="animation-delay:0.33s"/><polyline points="0,36 227,36 267,12 397,12" fill="none" stroke="#6366f1" stroke-opacity=".25" stroke-width="2"/><polyline points="0,36 227,36 267,12 397,12" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="2.87s" repeatCount="indefinite"/></polyline><circle cx="397" cy="12" r="4.5" fill="#6366f1" class="glow" style="animation-delay:1.91s"/><polyline points="0,92 276,92 316,68 384,68" fill="none" stroke="#06b6d4" stroke-opacity=".25" stroke-width="2"/><polyline points="0,92 276,92 316,68 384,68" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.88s" repeatCount="indefinite"/></polyline><circle cx="384" cy="68" r="4.5" fill="#06b6d4" class="glow" style="animation-delay:0.31s"/><polyline points="1200,36 924,36 884,60 733,60" fill="none" stroke="#6366f1" stroke-opacity=".25" stroke-width="2"/><polyline points="1200,36 924,36 884,60 733,60" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.11s" repeatCount="indefinite"/></polyline><circle cx="733" cy="60" r="4.5" fill="#6366f1" class="glow" style="animation-delay:1.47s"/><polyline points="0,318 227,318 267,306 446,306" fill="none" stroke="#06b6d4" stroke-opacity=".25" stroke-width="2"/><polyline points="0,318 227,318 267,306 446,306" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.71s" repeatCount="indefinite"/></polyline><circle cx="446" cy="306" r="4.5" fill="#06b6d4" class="glow" style="animation-delay:1.6s"/><polyline points="0,36 273,36 313,12 429,12" fill="none" stroke="#6366f1" stroke-opacity=".25" stroke-width="2"/><polyline points="0,36 273,36 313,12 429,12" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.97s" repeatCount="indefinite"/></polyline><circle cx="429" cy="12" r="4.5" fill="#6366f1" class="glow" style="animation-delay:1.96s"/><polyline points="1200,36 942,36 902,12 739,12" fill="none" stroke="#06b6d4" stroke-opacity=".25" stroke-width="2"/><polyline points="1200,36 942,36 902,12 739,12" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="26 600" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="626" to="0" dur="3.52s" repeatCount="indefinite"/></polyline><circle cx="739" cy="12" r="4.5" fill="#06b6d4" class="glow" style="animation-delay:0.85s"/></g>
+  <text class="fade" x="600" y="92" text-anchor="middle" font-size="15" letter-spacing="5" fill="#6366f1" font-weight="600">AI STARTUP BUILDER</text>
+  <text class="fade" style="animation-delay:.15s" x="600" y="161" text-anchor="middle" font-size="66" font-weight="800" fill="url(#ttl)" letter-spacing="-1">BuildAI</text>
+  <g clip-path="url(#type)"><text x="600" y="228" text-anchor="middle" font-size="25" fill="#c9d1d9">Describe a startup idea, get a blueprint and working code</text></g>
+  <g class="chip" style="animation-delay:1.60s"><rect x="308" y="252" width="171" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#6366f1" stroke-opacity=".7"/><text x="394" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">Idea → blueprint</text></g><g class="chip" style="animation-delay:1.75s"><rect x="492" y="252" width="137" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#06b6d4" stroke-opacity=".7"/><text x="560" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">Tech advisor</text></g><g class="chip" style="animation-delay:1.90s"><rect x="640" y="252" width="137" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#6366f1" stroke-opacity=".7"/><text x="709" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">Code preview</text></g><g class="chip" style="animation-delay:2.05s"><rect x="790" y="252" width="102" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#06b6d4" stroke-opacity=".7"/><text x="840" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">Supabase</text></g>
+  <rect x="0" y="352" width="1200" height="8" fill="url(#bar)" opacity=".85"/>
+</svg>

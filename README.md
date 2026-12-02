@@ -1,73 +1,131 @@
-# Welcome to your Lovable project
+<a id="readme-top"></a>
 
-## Project info
+<div align="center">
 
-**URL**: https://lovable.dev/projects/f4743dbf-44bc-44ad-93d3-6672fdb4f643
+<a href="https://github.com/syedtaj7/BuildAI"><img src="docs/readme/hero.svg" width="100%" alt="BuildAI: Describe a startup idea, get a blueprint and working code"></a>
 
-## How can I edit this code?
+<img src="https://img.shields.io/badge/React-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React">&nbsp;<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">&nbsp;<img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
 
-There are several ways of editing your application.
+Tell BuildAI your idea in plain English. It structures the concept, writes a development blueprint and turns it into code you can preview and download.
 
-**Use Lovable**
+[**Features**](#-features) · [**How it works**](#-how-it-works) · [**Quick start**](#-quick-start)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/f4743dbf-44bc-44ad-93d3-6672fdb4f643) and start prompting.
+</div>
 
-Changes made via Lovable will be committed automatically to this repo.
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-**Use your preferred IDE**
+## ✨ Features
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 💡 Idea input
+Write your idea the way you'd explain it to a friend.
 
-Follow these steps:
+</td>
+<td width="50%" valign="top">
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### 🗺️ Blueprint
+AI turns it into a structured plan: features, pages and data.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-# Step 3: Install the necessary dependencies.
-npm i
+### 🧰 Tech advisor
+Suggests a stack that fits the idea.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+</td>
+<td width="50%" valign="top">
+
+### ✍️ Prompt editor
+Tweak the generation prompt before building.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 👀 Build preview
+See the generated app as a live HTML preview and download it as a single file.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔁 Smart feedback
+Refine the result with feedback; save projects on your dashboard.
+
+</td>
+</tr>
+</table>
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+  I[Idea in plain English]:::a --> B[Blueprint]:::b --> T[Tech advisor]:::a
+  T --> P[Prompt editor]:::b --> G[Code generation · Lyzr]:::a
+  G --> V[Live preview + download]:::b
+  V -->|feedback| P
+  classDef a fill:#6366f122,stroke:#6366f1
+  classDef b fill:#06b6d422,stroke:#06b6d4
+```
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+## 🚀 Quick start
+
+```bash
+git clone https://github.com/syedtaj7/BuildAI
+cd BuildAI
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+<details>
+<summary><b>📁 Project structure</b></summary>
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+<br>
 
-**Use GitHub Codespaces**
+```text
+public/
+src/                   # pages: idea input, blueprint, tech advisor, prompt editor, preview, dashboard
+supabase/              # Supabase project config
+generate-files-api.js  # file generation endpoint
+index.html
+package.json
+README.md
+tailwind.config.ts
+tsconfig.json
+vite.config.ts
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+</details>
 
-## What technologies are used for this project?
+<details>
+<summary><b>🧱 Tech stack</b></summary>
 
-This project is built with:
+<br>
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+<p align="center">
+<img src="https://img.shields.io/badge/React-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+<img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/shadcn/ui-18181B?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui">
+<img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
+<img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express">
+</p>
 
-## How can I deploy this project?
+</details>
 
-Simply open [Lovable](https://lovable.dev/projects/f4743dbf-44bc-44ad-93d3-6672fdb4f643) and click on Share -> Publish.
 
-## Can I connect a custom domain to my Lovable project?
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+<div align="center">
+<sub>Made by <a href="https://github.com/syedtaj7">@syedtaj7</a> · <a href="#readme-top">Back to top ↑</a></sub>
+</div>
