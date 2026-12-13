@@ -92,21 +92,13 @@ const BuildPreview = () => {
     }, 800);
 
     try {
-      // Call Lyzr API directly
-      const response = await fetch('https://agent-prod.studio.lyzr.ai/v3/inference/chat/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': import.meta.env.VITE_LYZR_API_KEY ?? ''
-        },
-        body: JSON.stringify({
-          user_id: "syedtaj9849@gmail.com",
-          agent_id: "686514cd7850942a343f5112",
-          session_id: `686514cd7850942a343f5112-${Date.now()}`,
-          message: `Project: ${idea}\n\nRequirements: ${prompt}\n\nGenerate the following files for this project:\n- index.html: A complete HTML file referencing style.css and, if needed, Main.java.\n- style.css: CSS for the HTML.\n- Main.java: A Java file relevant to the project.\n\nReturn ONLY the response as a JSON object with this exact structure and nothing else:\n{\n  \"files\": {\n    \"index.html\": \"HTML code\",\n    \"style.css\": \"CSS code\",\n    \"Main.java\": \"Java code\"\n  },\n  \"instructions\": \"setup instructions\"\n}\nDO NOT include any explanations, markdown, or extra text. Only output the JSON object.`
-        })
+      // Call Lyzr through our Supabase function, so the API key stays on the server
+      const { data: proxied, error: proxyError } = await supabase.functions.invoke('lyzr-preview', {
+        body: { idea, prompt }
       });
-      const text = await response.text();
+      if (proxyError) throw proxyError;
+      const response = { ok: Boolean(proxied?.ok) };
+      const text: string = proxied?.text ?? '';
       console.log('Lyzr raw response:', text);
       let data;
       try {
