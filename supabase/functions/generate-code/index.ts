@@ -22,7 +22,7 @@ serve(async (req) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': 'lyzr-key-d4c3b2a1f9e8d7c6b5a49382716e5d4c'
+        'x-api-key': Deno.env.get('LYZR_API_KEY') ?? ''
       },
       body: JSON.stringify({
         user_id: "web-app-builder",

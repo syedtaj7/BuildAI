@@ -97,7 +97,7 @@ const BuildPreview = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-api-key': 'sk-default-utBkb1WT4Te8MJWBdfzBuxvgjmrcE2Ae'
+          'x-api-key': import.meta.env.VITE_LYZR_API_KEY ?? ''
         },
         body: JSON.stringify({
           user_id: "syedtaj9849@gmail.com",
